@@ -12,7 +12,7 @@ const template = await fs.readFile(path.resolve(clientDir, "index.html"), "utf-8
 const { render } = await import(serverEntryPath);
 
 async function getRoutes() {
-  const staticRoutes = ["/", "/blog", "/blog/tags"];
+  const staticRoutes = ["/", "/blog", "/blog/tags", "/speaking"];
 
   const velitePosts = JSON.parse(
     await fs.readFile(path.resolve(root, ".velite/posts.json"), "utf-8"),
