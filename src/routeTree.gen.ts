@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -17,6 +18,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as BlogTagsIndexRouteImport } from './routes/blog/tags/index'
 import { Route as BlogTagsTagRouteImport } from './routes/blog/tags/$tag'
 
+const SpeakingRoute = SpeakingRouteImport.update({
+  id: '/speaking',
+  path: '/speaking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -56,6 +62,7 @@ const BlogTagsTagRoute = BlogTagsTagRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/speaking': typeof SpeakingRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/tags': typeof BlogTagsRouteWithChildren
   '/blog/': typeof BlogIndexRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/speaking': typeof SpeakingRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
   '/blog/tags/$tag': typeof BlogTagsTagRoute
@@ -73,6 +81,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/speaking': typeof SpeakingRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/tags': typeof BlogTagsRouteWithChildren
   '/blog/': typeof BlogIndexRoute
@@ -84,17 +93,25 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/blog'
+    | '/speaking'
     | '/blog/$slug'
     | '/blog/tags'
     | '/blog/'
     | '/blog/tags/$tag'
     | '/blog/tags/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog/$slug' | '/blog' | '/blog/tags/$tag' | '/blog/tags'
+  to:
+    | '/'
+    | '/speaking'
+    | '/blog/$slug'
+    | '/blog'
+    | '/blog/tags/$tag'
+    | '/blog/tags'
   id:
     | '__root__'
     | '/'
     | '/blog'
+    | '/speaking'
     | '/blog/$slug'
     | '/blog/tags'
     | '/blog/'
@@ -105,10 +122,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
+  SpeakingRoute: typeof SpeakingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/speaking': {
+      id: '/speaking'
+      path: '/speaking'
+      fullPath: '/speaking'
+      preLoaderRoute: typeof SpeakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
@@ -192,6 +217,7 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
+  SpeakingRoute: SpeakingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

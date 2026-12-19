@@ -18,7 +18,8 @@ const keystaticPlugin = {
     let rebuildTimer: ReturnType<typeof setTimeout> | undefined;
     const scheduleRebuild = (file: string) => {
       const rel = path.relative(server.config.root, file).split(path.sep).join("/");
-      if (!rel.startsWith("content/posts") || rel.includes("covers/")) return;
+      if (!rel.startsWith("content/posts") && !rel.startsWith("content/speaking")) return;
+      if (rel.startsWith("content/posts") && rel.includes("covers/")) return;
       clearTimeout(rebuildTimer);
       rebuildTimer = setTimeout(async () => {
         try {

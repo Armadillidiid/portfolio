@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const contentDir = path.resolve(root, "content/posts");
+const speakingDir = path.resolve(root, "content/speaking");
 const veliteDir = path.resolve(root, ".velite");
 const staticDir = path.resolve(root, "public/static");
 
@@ -203,11 +204,72 @@ export async function buildContent() {
 
   posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+  const speaking = [];
+  let speakingEntries = [];
+  try {
+    speakingEntries = await fs.readdir(speakingDir, { withFileTypes: true });
+  } catch {
+    speakingEntries = [];
+  }
+
+  for (const entry of speakingEntries) {
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name);
+    if (ext !== ".yaml" && ext !== ".yml") continue;
+    const filePath = path.join(speakingDir, entry.name);
+    const slug = path.basename(entry.name, ext);
+    const raw = await fs.readFile(filePath, "utf-8");
+    const { data } = matter(`---\n${raw}\n---\n`);
+
+    const title = String(data.title ?? slug);
+    const date =
+      data.date instanceof Date
+        ? data.date.toISOString()
+        : data.date
+          ? String(data.date)
+          : new Date().toISOString();
+    const draft = Boolean(data.draft);
+
+    const speakingEntry = {
+      title,
+      slug,
+      date,
+      draft,
+      location: String(data.location ?? ""),
+      links: [],
+    };
+    if (data.event) speakingEntry.event = String(data.event);
+    if (data.eventUrl) speakingEntry.eventUrl = String(data.eventUrl);
+
+    if (Array.isArray(data.links)) {
+      speakingEntry.links = data.links
+        .filter(
+          (link) =>
+            link &&
+            typeof link === "object" &&
+            typeof link.label === "string" &&
+            link.label.trim() &&
+            typeof link.url === "string" &&
+            link.url.trim(),
+        )
+        .map((link) => ({ label: link.label, url: link.url }));
+    }
+
+    speaking.push(speakingEntry);
+  }
+
+  speaking.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
   await Promise.all([
     fs.writeFile(path.join(veliteDir, "posts.json"), JSON.stringify(posts, null, 2)),
+    fs.writeFile(path.join(veliteDir, "speaking.json"), JSON.stringify(speaking, null, 2)),
     fs.writeFile(
       path.join(veliteDir, "index.js"),
-      `export { default as posts } from './posts.json' with { type: 'json' };\n`,
+      [
+        `export { default as posts } from './posts.json' with { type: 'json' };`,
+        `export { default as speaking } from './speaking.json' with { type: 'json' };`,
+        ``,
+      ].join("\n"),
     ),
     fs.writeFile(
       path.join(veliteDir, "index.d.ts"),
@@ -223,6 +285,17 @@ export async function buildContent() {
         `  url: string;`,
         `}`,
         `export declare const posts: Post[];`,
+        `export interface SpeakingEntry {`,
+        `  title: string;`,
+        `  slug: string;`,
+        `  date: string;`,
+        `  draft: boolean;`,
+        `  event?: string;`,
+        `  eventUrl?: string;`,
+        `  location: string;`,
+        `  links: { label: string; url: string }[];`,
+        `}`,
+        `export declare const speaking: SpeakingEntry[];`,
         ``,
       ].join("\n"),
     ),

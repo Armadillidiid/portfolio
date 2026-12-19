@@ -31,5 +31,41 @@ export default config({
         }),
       },
     }),
+    speaking: collection({
+      label: "Speaking",
+      slugField: "title",
+      path: "content/speaking/*",
+      format: "yaml",
+      schema: {
+        title: fields.slug({ name: { label: "Title" } }),
+        date: fields.datetime({
+          label: "Date",
+          validation: { isRequired: true },
+        }),
+        draft: fields.checkbox({ label: "Draft", defaultValue: false }),
+        event: fields.text({ label: "Event" }),
+        eventUrl: fields.url({ label: "Event URL" }),
+        location: fields.text({
+          label: "Location",
+          validation: { isRequired: true },
+        }),
+        links: fields.array(
+          fields.object({
+            label: fields.text({
+              label: "Label",
+              validation: { isRequired: true },
+            }),
+            url: fields.url({
+              label: "URL",
+              validation: { isRequired: true },
+            }),
+          }),
+          {
+            label: "Links",
+            itemLabel: (props) => props.fields.label.value ?? "Link",
+          },
+        ),
+      },
+    }),
   },
 });
