@@ -68,7 +68,7 @@ export function SpeakingList() {
                             href={talk.eventUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
+                            className="inline-flex underline items-center gap-1 text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
                           >
                             {talk.event}
                             <ExternalLink className="size-3" aria-hidden="true" />
