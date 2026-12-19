@@ -51,54 +51,59 @@ export function SpeakingList() {
             return (
               <li key={talk.slug}>
                 <article className="border border-border bg-card p-6 md:p-8">
-                  <div className="flex flex-col gap-4">
-                    <h2 className="text-xl md:text-2xl font-bold">{talk.title}</h2>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <time dateTime={talk.date} className="text-muted-foreground text-sm">
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-[7rem_minmax(0,1fr)]">
+                    <div className="flex items-center gap-2 md:flex-col md:items-start md:gap-2">
+                      <time
+                        dateTime={talk.date}
+                        className="text-muted-foreground text-sm tabular-nums whitespace-nowrap md:pt-1"
+                      >
                         {format(new Date(talk.date), "yyyy-MM-dd")}
                       </time>
                       {isUpcoming && <Badge variant="secondary">Upcoming</Badge>}
                     </div>
 
-                    <p className="text-muted-foreground text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
-                      {talk.event &&
-                        (talk.eventUrl ? (
-                          <a
-                            href={talk.eventUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex underline items-center gap-1 text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
-                          >
-                            {talk.event}
-                            <ExternalLink className="size-3" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <span className="text-foreground">{talk.event}</span>
-                        ))}
-                      {talk.event && talk.location && <span aria-hidden="true">·</span>}
-                      <span>{talk.location}</span>
-                    </p>
+                    <div className="min-w-0 space-y-2">
+                      <h2 className="text-xl md:text-2xl font-bold">{talk.title}</h2>
 
-                    {talk.links.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {talk.links.map((link) => {
-                          const Icon = iconForLabel(link.label);
-                          return (
+                      <p className="text-muted-foreground text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {talk.event &&
+                          (talk.eventUrl ? (
                             <a
-                              key={`${link.label}-${link.url}`}
-                              href={link.url}
+                              href={talk.eventUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                              className="inline-flex underline items-center gap-1 text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
                             >
-                              <Icon className="size-4" aria-hidden="true" />
-                              {link.label}
+                              {talk.event}
+                              <ExternalLink className="size-3" aria-hidden="true" />
                             </a>
-                          );
-                        })}
-                      </div>
-                    )}
+                          ) : (
+                            <span className="text-foreground">{talk.event}</span>
+                          ))}
+                        {talk.event && talk.location && <span aria-hidden="true">·</span>}
+                        <span>{talk.location}</span>
+                      </p>
+
+                      {talk.links.length > 0 && (
+                        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm">
+                          {talk.links.map((link) => {
+                            const Icon = iconForLabel(link.label);
+                            return (
+                              <a
+                                key={`${link.label}-${link.url}`}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
+                              >
+                                <Icon className="size-4" aria-hidden="true" />
+                                {link.label}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </article>
               </li>
