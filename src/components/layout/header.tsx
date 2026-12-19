@@ -12,6 +12,7 @@ type NavItem = {
 const NAV_ITEMS: ReadonlyArray<NavItem> = [
   { label: "ABOUT", to: "/" },
   { label: "BLOG", to: "/blog" },
+  { label: "SPEAKING", to: "/speaking" },
 ] as const;
 
 type HeaderProps = {
