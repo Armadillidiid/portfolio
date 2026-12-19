@@ -85,7 +85,7 @@ export function SpeakingList() {
                       </p>
 
                       {talk.links.length > 0 && (
-                        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm">
+                        <div className="flex flex-wrap gap-2 pt-1">
                           {talk.links.map((link) => {
                             const Icon = iconForLabel(link.label);
                             return (
@@ -94,7 +94,7 @@ export function SpeakingList() {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
+                                className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                               >
                                 <Icon className="size-4" aria-hidden="true" />
                                 {link.label}
