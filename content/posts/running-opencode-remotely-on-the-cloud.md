@@ -5,7 +5,7 @@ tags:
   - aws
   - devops
   - ai
-cover: covers/running-opencode-remotely-on-the-cloud.jpg
+cover: covers/running-opencode-remotely-on-the-cloud.webp
 ---
 
 For the past year, OpenCode has been my coding harness of choice. I find it the most intuitive, it's open source, and I love the team behind it.
